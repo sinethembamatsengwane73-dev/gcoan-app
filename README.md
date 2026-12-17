@@ -45,7 +45,7 @@ After changing files, bump `VERSION` in `sw.js` (for example `gcoan-v1.0.1`) so 
 
 ## Colours
 
-Palette: deep purple `#2A0B3D` with a violet glow `#7B2E9E` (the purple from Agape TV broadcasts), white, and red `#E3141B` for buttons, highlights and LIVE. No gold. Change them at the top of `css/styles.css`.
+Bright palette: warm white background, red `#E3141B`, purple `#8E24AA`, orange `#FF8A00`, pink `#FF3D7F`, teal `#00B8A9` and sunshine yellow `#FFC83D`. See the "BRIGHT THEME" block at the end of `css/styles.css`.
 Change them at the top of `css/styles.css`.
 
 ## Google Play later
