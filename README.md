@@ -51,3 +51,8 @@ Change them at the top of `css/styles.css`.
 ## Google Play later
 
 Once it's online over https, use **PWABuilder** (pwabuilder.com) with your URL to generate the Android package for the Play Store.
+
+## Hosting
+
+The app is hosted on Railway (project `gcoan-app`, service `gcoan-web`) at
+https://gcoan-web-production.up.railway.app and redeploys automatically on every push to `main`.

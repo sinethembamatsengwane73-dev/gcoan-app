@@ -27,7 +27,7 @@ window.GCOAN = {
     // Put an official portrait at assets/prophet.jpg (portrait, at least 900px tall).
     // Until then the app uses a frame from one of his sermons.
     leaderPhoto: "assets/prophet.jpg",
-    leaderPhotoFallback: "https://i.ytimg.com/vi/bkXGU0Va2JE/hqdefault.jpg"
+    leaderPhotoFallback: "https://i.ytimg.com/vi/1qEnKnfRDUI/maxresdefault.jpg"
   },
 
   contact: {
