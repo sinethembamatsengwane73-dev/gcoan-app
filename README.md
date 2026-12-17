@@ -45,7 +45,7 @@ After changing files, bump `VERSION` in `sw.js` (for example `gcoan-v1.0.1`) so 
 
 ## Colours
 
-Emmanuel-TV-style palette: deep indigo `#13166A` with a violet glow `#4A3CE6`, white, and red `#E3141B` for buttons, highlights and LIVE. No gold. Change them at the top of `css/styles.css`.
+Palette: deep purple `#2A0B3D` with a violet glow `#7B2E9E` (the purple from Agape TV broadcasts), white, and red `#E3141B` for buttons, highlights and LIVE. No gold. Change them at the top of `css/styles.css`.
 Change them at the top of `css/styles.css`.
 
 ## Google Play later
