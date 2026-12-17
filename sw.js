@@ -1,5 +1,5 @@
 /* GCOAN service worker – offline app shell + cached thumbnails */
-const VERSION = "gcoan-v1.4.0";
+const VERSION = "gcoan-v1.5.0";
 const SHELL = [
   "./", "./index.html", "./css/styles.css", "./js/data.js", "./js/app.js",
   "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png",

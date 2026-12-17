@@ -109,47 +109,64 @@
 
   /* ---------- views ---------- */
   const routes = {
-    "/": () => {
+    "/": (q) => {
       const w = dailyWord(); const c = D.church;
+      const t = q.get("t") || "home";
       const featured = videos.find(v => v.featured) || videos[0];
+      const recent = videos.slice(0, 10);
       const latest = videos.filter(v => v.cat === "Sermons").slice(0, 8);
       const miracles = videos.filter(v => ["Miracles", "Testimonies"].includes(v.cat)).slice(0, 8);
       const prophecy = videos.filter(v => ["Prophecy", "Fire on the Altar"].includes(v.cat)).slice(0, 8);
-      return `
-      <section class="hero">
+      const replays = videos.filter(v => ["Sermons", "Highlights", "Fire on the Altar"].includes(v.cat));
+      const tabs = [["home", "Home"], ["replay", "Live Service Replay"], ["events", "Events & Updates"]];
+      const header = `
+      <section class="hero hero-compact">
         <img class="bg" src="${esc(c.leaderPhoto)}" onerror="this.onerror=null;this.src='${esc(c.leaderPhotoFallback)}'" alt="${esc(c.leader)}">
         <div class="hero-content">
           <span class="eyebrow">${esc(c.leaderTitle)}</span>
           <h1>${esc(c.leader)}<span>GRACE @ WORK</span></h1>
-          <p>${greeting()}, and win today! Welcome to ${esc(c.name)}.</p>
-          <div class="btn-row">
-            <a class="btn btn-gold" href="#/live">${I.tv} Watch Live</a>
-            <button class="btn btn-ghost" data-play="${esc(featured.id)}">${I.play} Latest Sermon</button>
-          </div>
+          <p>${esc(c.motto || "")}</p>
         </div>
       </section>
+      <nav class="subtabs" aria-label="Home sections">${tabs.map(([k, n]) => `<a href="#/?t=${k}" class="${t === k ? "on" : ""}">${esc(n)}</a>`).join("")}</nav>`;
+
+      if (t === "replay") return header + `
+      <div class="section"><div class="section-head"><h2>Live Service Replay</h2><a href="#/watch">Library</a></div>
+        <div class="vgrid">${replays.map(vcard).join("")}</div></div>`;
+
+      if (t === "events") return header + `
+      ${upcoming().length ? `<div class="section"><div class="section-head"><h2>Coming Up</h2></div>${upcoming().map(eventCard).join("")}</div>` : ""}
+      <div class="section"><div class="section-head"><h2>This Week</h2></div><div class="card"><ul class="sched">${scheduleItems()}</ul></div></div>
+      <div class="section"><div class="section-head"><h2>Updates</h2></div>${D.news.map(n => `<div class="card news-item"><span class="label">${n.date ? esc(fmtDate(n.date)) : "Outreach"}</span><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>${n.link ? `<p style="margin-top:10px"><a class="gold" target="_blank" rel="noopener" href="${esc(n.link)}">Read the full story →</a></p>` : ""}</div>`).join("")}</div>
+      ${pastEvents().length ? `<div class="section"><div class="section-head"><h2>Past Events</h2></div>${pastEvents().map(eventCard).join("")}</div>` : ""}`;
+
+      return header + `
+      <div class="section"><div class="section-head"><h2>Live</h2></div>
+        <a class="live-banner" href="#/live">
+          <span class="lb-badge"><i></i>LIVE</span>
+          <span class="lb-small">Click here to watch</span>
+          <span class="lb-big">GCOAN LIVE</span>
+          <span class="lb-sub">Agape TV · Prophet Agape Eternity</span>
+        </a></div>
+      <div class="section"><div class="section-head"><h2>Recent Uploads</h2><a href="#/watch">See all</a></div>
+        <div class="rail">${recent.map(vcard).join("")}</div></div>
       <div class="quick">
         <a href="#/prayer"><span class="q-ic">${I.heart}</span>Prayer</a>
         <a href="#/give"><span class="q-ic">${I.gift}</span>Give</a>
         <a href="#/testimony"><span class="q-ic">${I.star}</span>Testify</a>
         <a href="#/church"><span class="q-ic">${I.church}</span>Our Church</a>
       </div>
+      ${upcoming().length ? `<div class="section"><div class="section-head"><h2>Coming Up</h2><a href="#/?t=events">All events</a></div>${upcoming().slice(0, 1).map(eventCard).join("")}</div>` : ""}
       <div class="section"><div class="card word"><span class="label">Word for today</span>
         <blockquote>${esc(w.text)}</blockquote><cite>${esc(w.ref)}</cite>
         <div style="margin-top:12px"><button class="btn btn-ghost" data-share-word>${I.share} Share</button></div></div></div>
       <div class="section"><div class="theme-banner"><span class="label">2026 Theme</span><h3>${esc(c.theme2026.title)}</h3><p>${esc(c.theme2026.scripture)}</p></div></div>
-      <div class="section"><div class="section-head"><h2>Sermons</h2><a href="#/watch">See all</a></div>
+      <div class="section"><div class="section-head"><h2>Sermons</h2><a href="#/watch?c=Sermons">See all</a></div>
         <div class="rail">${latest.map(vcard).join("")}</div></div>
       <div class="section"><div class="section-head"><h2>Miracles &amp; Testimonies</h2><a href="#/watch?c=Miracles">See all</a></div>
         <div class="rail">${miracles.map(vcard).join("")}</div></div>
       <div class="section"><div class="section-head"><h2>Prophecy &amp; Fire</h2><a href="#/watch?c=Prophecy">See all</a></div>
         <div class="rail">${prophecy.map(vcard).join("")}</div></div>
-      ${upcoming().length ? `<div class="section"><div class="section-head"><h2>Coming Up</h2><a href="#/news">All events</a></div>${upcoming().slice(0, 2).map(eventCard).join("")}</div>` : ""}
-      <div class="section"><div class="section-head"><h2>This Week</h2><a href="#/live">Programme</a></div>
-        <div class="card"><ul class="sched">${scheduleItems()}</ul></div></div>
-      ${D.news.length ? `<div class="section"><div class="section-head"><h2>Church News</h2><a href="#/news">More</a></div>
-        <a class="card news-item" style="display:block" href="#/news"><span class="label">${D.news[0].date ? esc(fmtDate(D.news[0].date)) : "Outreach"}</span>
-        <h3>${esc(D.news[0].title)}</h3><p>${esc(D.news[0].body)}</p></a></div>` : ""}
       <div class="section"><div class="card" style="text-align:center"><span class="label">Need prayer right now?</span>
         <h3 style="margin:8px 0 12px">Call the prayer line</h3>
         <div class="btn-row" style="justify-content:center">
@@ -505,7 +522,8 @@
     if (path === "/watch") bindWatch(q);
     bindForms();
     if (!navigator.onLine) view.insertAdjacentHTML("afterbegin", '<div class="offline-bar">You are offline. Saved pages still work; videos need internet.</div>');
-    window.scrollTo(0, 0);
+    if (!(path === "/" && q.get("t") && render._lastPath === "/")) window.scrollTo(0, 0);
+    render._lastPath = path;
     view.focus({ preventScroll: true });
   }
   window.addEventListener("hashchange", render);
