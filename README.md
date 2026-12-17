@@ -45,7 +45,7 @@ After changing files, bump `VERSION` in `sw.js` (for example `gcoan-v1.0.1`) so 
 
 ## Colours
 
-Deep navy `#0B1A3A`, gold `#E2B13C` / `#F6D678`, white, with Agape TV red `#D7263D` for LIVE.
+Deep royal indigo `#13166A` with a violet glow `#4A3CE6` (broadcast-TV style), GCOAN gold `#E2B13C` / `#F6D678`, white, and live red `#E3141B`.
 Change them at the top of `css/styles.css`.
 
 ## Google Play later

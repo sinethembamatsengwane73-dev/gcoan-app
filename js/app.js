@@ -264,6 +264,7 @@
     "/branches": () => `<div class="page-title"><h1>Branches</h1><p>Worship with us across Eswatini.</p></div>
       <div class="section"><div class="card"><ul class="list">${D.branches.map(b => `<li>${b.map ? `<a target="_blank" rel="noopener" href="${esc(b.map)}">` : `<div class="li" style="display:flex;gap:14px;padding:14px 4px">`}
         <span class="li-ic">${I.pin}</span><span class="li-txt"><b>${esc(b.name)}</b><small>${esc(b.area)}${b.note && !/^TODO/.test(b.note) ? " · " + esc(b.note) : ""}</small></span>${b.map ? I.chev + "</a>" : "</div>"}</li>`).join("")}</ul></div></div>
+      <div class="section"><div class="card"><span class="label">Where the Prophet has also ministered</span><p style="margin:8px 0 0">${esc([...new Set((D.events || []).map(e => e.place).filter(p => p && !/Siphofaneni/.test(p)))].join(" · "))}</p><p class="muted" style="font-size:.78rem;margin:6px 0 0">Healing and all-night prayer services, not permanent branches.</p></div></div>
       <div class="section"><div class="card"><span class="label">Can't find a branch near you?</span><p style="margin:8px 0 12px">Join us online on Agape TV or ask the church office about a fellowship near you.</p>
         <a class="btn btn-ghost btn-block" target="_blank" rel="noopener" href="${waLink("Hello, is there a GCOAN branch near me? I'm in: ")}">${I.wa} Ask on WhatsApp</a></div></div>`,
 
