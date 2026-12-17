@@ -23,10 +23,16 @@ window.GCOAN = {
     about:
       "Grace Centre Church of All Nations (GCOAN) is a prophetic, Spirit-filled ministry in the Kingdom of Eswatini, led by Prophet Agape Eternity, The Official Diplomat. Through Sunday services, mass prayer, deliverance and the Fire on the Altar meetings, the church carries a message of grace, healing and restoration to Eswatini, Africa and the nations.",
     leaderBio:
-      "Prophet Agape Eternity, known as The Official Diplomat, is the founder and leader of Grace Centre Church of All Nations. His ministry is known for prophecy, healing and deliverance, mass prayer broadcasts on Agape TV, and humanitarian outreach to communities in Eswatini. He ministers alongside Prophetess Mbalie Eternity.",
+      "Prophet Agape Eternity, known as The Official Diplomat, leads Grace Centre Church of All Nations in Eswatini. His ministry is known for prophecy, healing and deliverance, mass prayer broadcasts on Agape TV (on YouTube since 2021), and humanitarian outreach such as the church's 2026 Jubilee donation to His Majesty's Correctional Services. He ministers alongside Prophetess Mbalie Eternity.",
     // Put an official portrait at assets/prophet.jpg (portrait, at least 900px tall).
     // Until then the app uses a frame from one of his sermons.
     leaderPhoto: "assets/prophet.jpg",
+    // Leadership shown on the Our Church page (only publicly confirmed names)
+    leadership: [
+      { name: "Prophet Agape Eternity", role: "Leader · The Official Diplomat" },
+      { name: "Prophetess Mbalie Eternity", role: "Prophetess" },
+      { name: "Armstrong Dlamini", role: "Chief Administrator" }
+    ],
     leaderPhotoFallback: "https://i.ytimg.com/vi/1qEnKnfRDUI/maxresdefault.jpg"
   },
 
@@ -62,15 +68,16 @@ window.GCOAN = {
      day: 0=Sunday … 6=Saturday.  start/end: "HH:MM" Eswatini time.
      TODO: confirm the real times with the church office.                  */
   schedule: [
-    { day: 0, title: "Grace Centre Sunday Service", start: "", end: "", place: "Main sanctuary · Live on Agape TV" },
-    { day: 0, title: "Manzini Hillside Service", start: "", end: "", place: "Manzini Hillside" },
-    { day: 3, title: "Mass Prayer – Good Morning and Win Today", start: "", end: "", place: "Live on Agape TV & Facebook" },
-    { day: 5, title: "Fire on the Altar (All Night)", start: "", end: "", place: "Main sanctuary" }
+    // day: null shows "Day to be announced". Only Sunday service is confirmed publicly.
+    { day: 0, title: "Grace Centre Sunday Service", start: "", end: "", place: "Live on Agape TV" },
+    { day: null, title: "Manzini Hillside Services", start: "", end: "", place: "Manzini Hillside" },
+    { day: null, title: "Mass Prayer – Good Morning and Win Today", start: "", end: "", place: "Live on Agape TV & Facebook" },
+    { day: null, title: "Fire on the Altar", start: "", end: "", place: "Grace Centre" }
   ],
 
   /* ---- Branches ------------------------------------------------------- */
   branches: [
-    { name: "Grace Centre – Headquarters", area: "Eswatini", note: "TODO: add town and address", map: "" },
+    { name: "Grace Centre – Main church", area: "Eswatini", note: "TODO: add town and address", map: "" },
     { name: "Siphofaneni Branch", area: "Siphofaneni, Lubombo", note: "", map: "https://maps.google.com/?q=Siphofaneni+Eswatini" },
     { name: "Manzini Hillside Services", area: "Manzini", note: "", map: "https://maps.google.com/?q=Manzini+Eswatini" }
   ],
@@ -124,7 +131,7 @@ window.GCOAN = {
   /* ---- Outreach / news ----------------------------------------------- */
   news: [
     {
-      date: "2026-07-01",
+      date: "2026-07-01",   // a Wednesday; reported 2 July 2026
       title: "Grace Centre donates E15,000 in toiletries to Correctional Services",
       body: "As part of the 2026 Jubilee celebration, Prophet Agape Eternity led the church in handing over 100 toiletry packs to His Majesty's Correctional Services in Mbabane to support offender rehabilitation.",
       link: "https://eswatinipositivenews.online/grace-centre-church-donates-e15-000-toiletries-to-support-offender-rehabilitation/"

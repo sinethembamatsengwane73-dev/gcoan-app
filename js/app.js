@@ -76,8 +76,10 @@
   }
   function scheduleItems() {
     const today = new Date().getDay();
-    return D.schedule.slice().sort((a, b) => ((a.day - today + 7) % 7) - ((b.day - today + 7) % 7) || (a.start || "").localeCompare(b.start || ""))
+    const ord = x => x.day == null ? 99 : (x.day - today + 7) % 7;
+    return D.schedule.slice().sort((a, b) => ord(a) - ord(b) || (a.start || "").localeCompare(b.start || ""))
       .map(s => {
+        if (s.day == null) return `<li><div class="day">TBA<b></b></div><div><h3>${esc(s.title)}</h3><p>Day and time to be announced · ${esc(s.place || "")}</p></div></li>`;
         const when = s.start ? `${s.start}${s.end ? "–" + s.end : ""}` : "Time to be announced";
         return `<li class="${s.day === today ? "today" : ""}"><div class="day">${DAYS[s.day]}<b>${s.day === today ? "Today" : ""}</b></div>
           <div><h3>${esc(s.title)}</h3><p>${esc(when)} · ${esc(s.place || "")}</p></div></li>`;
@@ -234,13 +236,14 @@
       return `<div class="page-title"><h1>Our Church</h1></div>
       <div class="section"><div class="card"><div class="profile">
         <img src="${esc(c.leaderPhoto)}" onerror="this.onerror=null;this.src='${esc(c.leaderPhotoFallback)}'" alt="${esc(c.leader)}">
-        <div><span class="label">Founder &amp; Leader</span><h2>${esc(c.leader)}</h2><p>${esc(c.leaderTitle)}</p></div></div>
+        <div><span class="label">Leader</span><h2>${esc(c.leader)}</h2><p>${esc(c.leaderTitle)}</p></div></div>
         <p style="margin:14px 0 0">${esc(c.leaderBio)}</p>
         <div class="btn-row" style="margin-top:14px">
           <a class="btn btn-ghost" target="_blank" rel="noopener" href="${D.social.facebook}">${I.fb} Facebook</a>
           <a class="btn btn-ghost" target="_blank" rel="noopener" href="${D.social.instagram}">${I.ig} Instagram</a>
           <a class="btn btn-ghost" target="_blank" rel="noopener" href="${D.social.youtube}">${I.yt} Agape TV</a>
         </div></div></div>
+      ${(c.leadership || []).length ? `<div class="section"><div class="card"><span class="label">Leadership</span><ul class="list">${c.leadership.map(l => `<li><div class="li" style="display:flex;gap:14px;padding:12px 4px"><span class="li-ic">${I.user}</span><span class="li-txt"><b>${esc(l.name)}</b><small>${esc(l.role)}</small></span></div></li>`).join("")}</ul></div></div>` : ""}
       <div class="section"><div class="card"><span class="label">About ${esc(c.short)}</span><h3 style="margin:6px 0 8px">${esc(c.name)}</h3><p style="margin:0">${esc(c.about)}</p></div></div>
       <div class="section"><div class="theme-banner"><span class="label">2026 Theme · ${esc(c.theme2026.scripture)}</span><h3>${esc(c.theme2026.title)}</h3><p>“${esc(c.theme2026.text)}”</p></div></div>
       <div class="section"><div class="card"><span class="label">Ministries</span><ul class="list">
