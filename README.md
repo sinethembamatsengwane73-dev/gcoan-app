@@ -45,7 +45,7 @@ After changing files, bump `VERSION` in `sw.js` (for example `gcoan-v1.0.1`) so 
 
 ## Colours
 
-Deep royal indigo `#13166A` with a violet glow `#4A3CE6` (broadcast-TV style), GCOAN gold `#E2B13C` / `#F6D678`, white, and live red `#E3141B`.
+Emmanuel-TV-style palette: deep indigo `#13166A` with a violet glow `#4A3CE6`, white, and red `#E3141B` for buttons, highlights and LIVE. No gold. Change them at the top of `css/styles.css`.
 Change them at the top of `css/styles.css`.
 
 ## Google Play later
