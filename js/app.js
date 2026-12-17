@@ -85,6 +85,11 @@
           <div><h3>${esc(s.title)}</h3><p>${esc(when)} · ${esc(s.place || "")}</p></div></li>`;
       }).join("");
   }
+  const fmtDate = d => d ? new Date(d + "T12:00:00").toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "long", year: "numeric" }) : "";
+  const todayStr = () => new Date().toISOString().slice(0, 10);
+  const upcoming = () => (D.events || []).filter(e => e.date >= todayStr()).sort((a, b) => a.date.localeCompare(b.date));
+  const pastEvents = () => (D.events || []).filter(e => e.date < todayStr()).sort((a, b) => b.date.localeCompare(a.date));
+  const eventCard = e => `<div class="card news-item"><span class="label">${esc(fmtDate(e.date))}${e.time ? " · " + esc(e.time) : ""}</span><h3>${esc(e.title)}</h3>${e.place || e.note ? `<p>${esc([e.place, e.note].filter(Boolean).join(" · "))}</p>` : ""}</div>`;
   function isScheduledLiveNow() {
     const now = new Date(), d = now.getDay(), m = now.getHours() * 60 + now.getMinutes();
     return D.schedule.some(s => {
@@ -139,10 +144,11 @@
         <div class="rail">${miracles.map(vcard).join("")}</div></div>
       <div class="section"><div class="section-head"><h2>Prophecy &amp; Fire</h2><a href="#/watch?c=Prophecy">See all</a></div>
         <div class="rail">${prophecy.map(vcard).join("")}</div></div>
+      ${upcoming().length ? `<div class="section"><div class="section-head"><h2>Coming Up</h2><a href="#/news">All events</a></div>${upcoming().slice(0, 2).map(eventCard).join("")}</div>` : ""}
       <div class="section"><div class="section-head"><h2>This Week</h2><a href="#/live">Programme</a></div>
         <div class="card"><ul class="sched">${scheduleItems()}</ul></div></div>
       ${D.news.length ? `<div class="section"><div class="section-head"><h2>Church News</h2><a href="#/news">More</a></div>
-        <a class="card news-item" style="display:block" href="#/news"><span class="label">${new Date(D.news[0].date).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}</span>
+        <a class="card news-item" style="display:block" href="#/news"><span class="label">${D.news[0].date ? esc(fmtDate(D.news[0].date)) : "Outreach"}</span>
         <h3>${esc(D.news[0].title)}</h3><p>${esc(D.news[0].body)}</p></a></div>` : ""}
       <div class="section"><div class="card" style="text-align:center"><span class="label">Need prayer right now?</span>
         <h3 style="margin:8px 0 12px">Call the prayer line</h3>
@@ -236,7 +242,7 @@
       return `<div class="page-title"><h1>Our Church</h1></div>
       <div class="section"><div class="card"><div class="profile">
         <img src="${esc(c.leaderPhoto)}" onerror="this.onerror=null;this.src='${esc(c.leaderPhotoFallback)}'" alt="${esc(c.leader)}">
-        <div><span class="label">Leader</span><h2>${esc(c.leader)}</h2><p>${esc(c.leaderTitle)}</p></div></div>
+        <div><span class="label">Leader</span><h2>${esc(c.leader)}</h2><p>${esc(c.leaderTitle)}${c.motto ? "<br><i>" + esc(c.motto) + "</i>" : ""}</p></div></div>
         <p style="margin:14px 0 0">${esc(c.leaderBio)}</p>
         <div class="btn-row" style="margin-top:14px">
           <a class="btn btn-ghost" target="_blank" rel="noopener" href="${D.social.facebook}">${I.fb} Facebook</a>
@@ -261,9 +267,11 @@
       <div class="section"><div class="card"><span class="label">Can't find a branch near you?</span><p style="margin:8px 0 12px">Join us online on Agape TV or ask the church office about a fellowship near you.</p>
         <a class="btn btn-ghost btn-block" target="_blank" rel="noopener" href="${waLink("Hello, is there a GCOAN branch near me? I'm in: ")}">${I.wa} Ask on WhatsApp</a></div></div>`,
 
-    "/news": () => `<div class="page-title"><h1>Church News</h1></div>
-      <div class="section">${D.news.map(n => `<div class="card news-item"><span class="label">${new Date(n.date).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}</span>
+    "/news": () => `<div class="page-title"><h1>News &amp; Events</h1></div>
+      ${upcoming().length ? `<div class="section"><div class="section-head"><h2>Coming Up</h2></div>${upcoming().map(eventCard).join("")}</div>` : ""}
+      <div class="section"><div class="section-head"><h2>Church News</h2></div>${D.news.map(n => `<div class="card news-item"><span class="label">${n.date ? esc(fmtDate(n.date)) : "Outreach"}</span>
         <h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>${n.link ? `<p style="margin-top:10px"><a class="gold" target="_blank" rel="noopener" href="${esc(n.link)}">Read the full story →</a></p>` : ""}</div>`).join("")}</div>
+      ${pastEvents().length ? `<div class="section"><div class="section-head"><h2>Past Events</h2></div>${pastEvents().map(eventCard).join("")}</div>` : ""}
       <div class="section"><div class="section-head"><h2>Outreach on video</h2></div><div class="vgrid">${videos.filter(v => v.cat === "Outreach").map(vcard).join("")}</div></div>`,
 
     "/more": () => `<div class="page-title"><h1>More</h1></div>
@@ -272,13 +280,14 @@
         <li><a href="#/branches"><span class="li-ic">${I.pin}</span><span class="li-txt"><b>Branches</b><small>Find a place to worship</small></span>${I.chev}</a></li>
         <li><a href="#/give"><span class="li-ic">${I.gift}</span><span class="li-txt"><b>Give &amp; Partner</b><small>Tithes, offerings and seeds</small></span>${I.chev}</a></li>
         <li><a href="#/testimony"><span class="li-ic">${I.star}</span><span class="li-txt"><b>Share a Testimony</b><small>Tell us what God has done</small></span>${I.chev}</a></li>
-        <li><a href="#/news"><span class="li-ic">${I.news}</span><span class="li-txt"><b>Church News</b><small>Outreach and announcements</small></span>${I.chev}</a></li>
+        <li><a href="#/news"><span class="li-ic">${I.news}</span><span class="li-txt"><b>News &amp; Events</b><small>Upcoming services, outreach and history</small></span>${I.chev}</a></li>
         <li><a href="#/watch?c=My%20List"><span class="li-ic">${I.star}</span><span class="li-txt"><b>My List</b><small>Videos you saved</small></span>${I.chev}</a></li>
         <li><a href="#/profile"><span class="li-ic">${I.user}</span><span class="li-txt"><b>My Profile &amp; Settings</b><small>Name, notifications, install</small></span>${I.chev}</a></li>
       </ul></div></div>
       <div class="section"><div class="card"><span class="label">Contact</span><ul class="list">
         <li><a href="${tel(D.contact.prayerLines[0])}"><span class="li-ic">${I.phone}</span><span class="li-txt"><b>${fmtPhone(D.contact.prayerLines[0])}</b><small>Call the church</small></span>${I.chev}</a></li>
         <li><a target="_blank" rel="noopener" href="${waLink("Hello GCOAN")}"><span class="li-ic">${I.wa}</span><span class="li-txt"><b>WhatsApp</b><small>+${D.contact.whatsapp}</small></span>${I.chev}</a></li>
+        ${D.contact.address ? `<li><a target="_blank" rel="noopener" href="${esc(D.contact.mapUrl || "#/branches")}"><span class="li-ic">${I.pin}</span><span class="li-txt"><b>Visit us</b><small>${esc(D.contact.address)}</small></span>${I.chev}</a></li>` : ""}
         ${D.contact.email ? `<li><a href="mailto:${esc(D.contact.email)}"><span class="li-ic">${I.mail}</span><span class="li-txt"><b>Email</b><small>${esc(D.contact.email)}</small></span>${I.chev}</a></li>` : ""}
         <li><a target="_blank" rel="noopener" href="${D.social.facebook}"><span class="li-ic">${I.fb}</span><span class="li-txt"><b>Facebook</b><small>Prophet Agape Eternity</small></span>${I.chev}</a></li>
         <li><a target="_blank" rel="noopener" href="${D.social.instagram}"><span class="li-ic">${I.ig}</span><span class="li-txt"><b>Instagram</b><small>@prophetagapeeternity</small></span>${I.chev}</a></li>

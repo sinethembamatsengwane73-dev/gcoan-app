@@ -11,6 +11,8 @@ window.GCOAN = {
     name: "Grace Centre Church of All Nations",
     short: "GCOAN",
     tagline: "Grace @ Work",
+    motto: "The Official Diplomat, Officially sent to you.",
+    founded: "29 November 2019",   // from the 7th anniversary on 29 Nov 2026
     country: "Eswatini",
     leader: "Prophet Agape Eternity",
     leaderTitle: "The Official Diplomat",
@@ -21,9 +23,9 @@ window.GCOAN = {
       text: "And ye shall hallow the fiftieth year, and proclaim liberty throughout all the land unto all the inhabitants thereof: it shall be a jubile unto you."
     },
     about:
-      "Grace Centre Church of All Nations (GCOAN) is a prophetic, Spirit-filled ministry in the Kingdom of Eswatini, led by Prophet Agape Eternity, The Official Diplomat. Through Sunday services, mass prayer, deliverance and the Fire on the Altar meetings, the church carries a message of grace, healing and restoration to Eswatini, Africa and the nations.",
+      "Grace Centre Church of All Nations (GCOAN) is a prophetic, Spirit-filled ministry based in Siphofaneni, Eswatini, led by Prophet Agape Eternity, The Official Diplomat. The church celebrated its 7th anniversary on 29 November 2026. Its main church is at KaNgcamphalala in Siphofaneni, with Tuesday services at Manzini Hillside. Through Sunday services, healing and all-night prayer services across Eswatini and in Maputo, Mozambique, and outreach such as Agape Love Has Won, the church carries a message of grace, healing and restoration to the nations.",
     leaderBio:
-      "Prophet Agape Eternity, known as The Official Diplomat, leads Grace Centre Church of All Nations in Eswatini. His ministry is known for prophecy, healing and deliverance, mass prayer broadcasts on Agape TV (on YouTube since 2021), and humanitarian outreach such as the church's 2026 Jubilee donation to His Majesty's Correctional Services. He ministers alongside Prophetess Mbalie Eternity.",
+      "Prophet Agape Eternity, known as The Official Diplomat, comes from Siphofaneni, Eswatini, and leads Grace Centre Church of All Nations. His message: “Officially sent to you.” His ministry is known for prophecy, healing and deliverance, mass prayer broadcasts on Agape TV (on YouTube since 2021), healing and all-night prayer services in Eswatini and Mozambique, and humanitarian outreach such as Agape Love Has Won and the church's 2026 Jubilee donation to His Majesty's Correctional Services. He ministers alongside Prophetess Mbalie Eternity.",
     // Put an official portrait at assets/prophet.jpg (portrait, at least 900px tall).
     // Until then the app uses a frame from one of his sermons.
     leaderPhoto: "assets/prophet.jpg",
@@ -40,9 +42,9 @@ window.GCOAN = {
     prayerLines: ["+26876032263", "+26879244651"],
     southAfricaLine: "+27635860131",
     whatsapp: "26876129390",          // international format, no "+"
-    email: "",                         // TODO e.g. info@gcoan.org
-    address: "Eswatini",               // TODO full HQ street address
-    mapUrl: ""                         // TODO Google Maps link to HQ
+    email: "gracecentre.agapeeternity@gmail.com",
+    address: "Grace Centre Church, KaNgcamphalala, Siphofaneni, Eswatini",
+    mapUrl: "https://maps.google.com/?q=Siphofaneni+Eswatini"
   },
 
   social: {
@@ -68,18 +70,17 @@ window.GCOAN = {
      day: 0=Sunday … 6=Saturday.  start/end: "HH:MM" Eswatini time.
      TODO: confirm the real times with the church office.                  */
   schedule: [
-    // day: null shows "Day to be announced". Only Sunday service is confirmed publicly.
-    { day: 0, title: "Grace Centre Sunday Service", start: "", end: "", place: "Live on Agape TV" },
-    { day: null, title: "Manzini Hillside Services", start: "", end: "", place: "Manzini Hillside" },
-    { day: null, title: "Mass Prayer – Good Morning and Win Today", start: "", end: "", place: "Live on Agape TV & Facebook" },
-    { day: null, title: "Fire on the Altar", start: "", end: "", place: "Grace Centre" }
+    // From the church's Facebook posters (December 2026). day: null = "to be announced".
+    { day: 0, title: "Sunday Service", start: "10:00", end: "", place: "Grace Centre Church, KaNgcamphalala, Siphofaneni" },
+    { day: 1, title: "Channel Yemaswati Programme with The Official Diplomat", start: "", end: "", place: "Live on the Prophet Agape Eternity Facebook page" },
+    { day: 2, title: "Tuesday Service", start: "12:00", end: "", place: "Manzini Hillside School Hall · prayer line registration 11:00" },
+    { day: null, title: "Mass Prayer – Good Morning and Win Today", start: "", end: "", place: "Live on Agape TV & Facebook" }
   ],
 
   /* ---- Branches ------------------------------------------------------- */
   branches: [
-    { name: "Grace Centre – Main church", area: "Eswatini", note: "TODO: add town and address", map: "" },
-    { name: "Siphofaneni Branch", area: "Siphofaneni, Lubombo", note: "", map: "https://maps.google.com/?q=Siphofaneni+Eswatini" },
-    { name: "Manzini Hillside Services", area: "Manzini", note: "", map: "https://maps.google.com/?q=Manzini+Eswatini" }
+    { name: "Grace Centre Church – Main Church", area: "KaNgcamphalala, Siphofaneni", note: "Sunday service 10:00", map: "https://maps.google.com/?q=Siphofaneni+Eswatini" },
+    { name: "Manzini Hillside", area: "Manzini Hillside School Hall, Manzini", note: "Tuesday service 12:00", map: "https://maps.google.com/?q=Manzini+Hillside+Eswatini" }
   ],
 
   /* ---- Giving ----------------------------------------------------------
@@ -128,8 +129,26 @@ window.GCOAN = {
     { id: "m0ohenLxXAs", title: "If You Desire Victory, Get Ready for Wars", speaker: "Prophet Agape Eternity", cat: "Highlights", dur: "1:10" }
   ],
 
+  /* ---- Events (upcoming ones show on Home; past ones under News) ------ */
+  events: [
+    { date: "2026-12-31", time: "19:00", title: "Crossover Service with The Official Diplomat", place: "Siphofaneni", note: "Wear all white and bring a white candle." },
+    { date: "2026-11-29", title: "Grace Centre Church 7th Anniversary", place: "Siphofaneni" },
+    { date: "2026-07-31", title: "Regional Prayer", place: "Grace Centre KaNgcamphalala Branch, Siphofaneni" },
+    { date: "2023-12-31", title: "Cross Over Candle Light Service with The Official Diplomat", place: "" },
+    { date: "2023-11-24", title: "Maputo All-Night Prayer with Prophet Agape Eternity", place: "Maputo, Mozambique" },
+    { date: "2023-11-03", title: "Chronicles of Grace with The Official Diplomat", place: "" },
+    { date: "2023-10-27", title: "Kamhlushwa All-Night Prayer with The Official Diplomat", place: "Kamhlushwa" },
+    { date: "2023-10-05", title: "Tsekane Healing & All-Night Prayer Service", place: "Tsekane" }
+  ],
+
   /* ---- Outreach / news ----------------------------------------------- */
   news: [
+    {
+      date: "",
+      title: "Agape Love Has Won",
+      body: "Through the Agape Love Has Won outreach, Prophet Agape Eternity and Grace Centre Church shared meals and food parcels with elderly people, people living with disabilities and families in need.",
+      link: ""
+    },
     {
       date: "2026-07-01",   // a Wednesday; reported 2 July 2026
       title: "Grace Centre donates E15,000 in toiletries to Correctional Services",
